@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Things — maquette (données fictives)</title>
+<meta name="theme-color" content="#0E0E0E">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%201000%22%20width%3D%221000%22%20height%3D%221000%22%3E%3Crect%20width%3D%221000%22%20height%3D%221000%22%20fill%3D%22%230E0E0E%22%2F%3E%3Cg%20transform%3D%22translate(150.0%2C330.1)%20scale(0.6410)%22%3E%3Cpath%20d%3D%22M222%2C0%20H870%20A222%2C222%200%200%201%20870%2C444%20H740%20V332%20H870%20A110%2C110%200%200%200%20870%2C112%20H222%20A110%2C110%200%200%200%20222%2C332%20H481%20V277%20H352%20V167%20H740%20V277%20H611%20V530%20H481%20V444%20H222%20A222%2C222%200%200%201%20222%2C0%20Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M352%2C167%20H740%20V277%20H611%20V530%20H481%20V277%20H352%20Z%22%20fill%3D%22%23FF5A1F%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+/* Charte Good Things : noir, blanc, orange en touche. Vert, ambre et rouge : états de l'argent seulement. */
+:root{--noir:#0E0E0E;--orange:#FF5A1F;--bg:#F3F3F1;--card:#fff;--txt:#0E0E0E;--mut:#65656B;--line:#E7E7E4;--doux:#F0F0ED;--ok:#146C43;--warn:#8A5300;--bad:#B42318;--ombre:0 1px 2px rgba(14,14,14,.05),0 4px 16px rgba(14,14,14,.05)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 Poppins,system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-tap-highlight-color:transparent}
+main{max-width:480px;margin:0 auto;padding:12px 14px 100px}
+svg{flex:none}
+.demo{background:var(--noir);color:#B9B9BE;font-size:12px;border-bottom:1px solid #2A2A2D}
+.demo div{max-width:480px;margin:0 auto;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo select{width:auto;font-size:12px;padding:5px 8px;background:#1F1F22;color:#fff;border-color:#37373B}
+header{background:var(--noir);color:#fff;border-radius:0 0 24px 24px}
+header>div{max-width:480px;margin:0 auto;padding:12px 14px 18px}
+.marque{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.logo{width:200px;height:auto;margin-left:-8px}
+header select{width:auto;font-size:13px;padding:8px 10px;background:#1F1F22;color:#fff;border-color:#37373B;border-radius:999px}
+#bonjour{margin:10px 0 0;font-size:13px;color:#B9B9BE}
+h1{font-size:24px;font-weight:700;margin:0;letter-spacing:-.01em}
+h2{font-size:13px;font-weight:600;margin:22px 2px 8px;color:var(--mut)}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:10px 0;box-shadow:var(--ombre)}
+.card h2{margin:16px 0 6px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0}
+.row span{color:#38383D}
+.row b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0;max-width:62%}
+.big{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut);font-size:12.5px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.alert{background:#FDF0EE;box-shadow:inset 4px 0 0 var(--bad)}
+.alert.w{background:#FFF7E8;box-shadow:inset 4px 0 0 #D08700}
+
+.hero{background:var(--noir);color:#fff;border-radius:22px;padding:20px 18px;margin:0 0 12px}
+.hero .lab{font-size:13px;color:#B9B9BE}
+.hero .val{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.hero .mut,.hero .row span{color:#B9B9BE}
+.hero .detail{margin-top:10px;border-top:1px solid #2C2C30;padding-top:8px;font-size:13.5px}
+.hero .row b.bad{color:#FF9B8F}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#232326;color:#fff;border-radius:999px}
+.actions button.fort{background:var(--orange);color:var(--noir)}
+
+.ligne{display:flex;align-items:center;gap:12px}
+.ligne>div:nth-child(2){flex:1;min-width:0}
+.ligne .droite{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.avatar{flex:none;width:42px;height:42px;border-radius:14px;background:var(--noir);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.puce{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--doux);color:var(--txt);white-space:nowrap}
+.puce.ok{background:#E3F3EA;color:var(--ok)}.puce.warn{background:#FDEFD2;color:var(--warn)}.puce.bad{background:#FBE3E0;color:var(--bad)}
+.puces{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px}
+.jauge{margin-top:10px;font-size:13px}
+.jauge .row{padding:0 0 4px}
+.piste{height:6px;border-radius:99px;background:var(--doux);overflow:hidden}
+.piste i{display:block;height:100%;border-radius:99px;background:var(--noir)}
+
+label,.champ>span,legend{display:block;font-size:12.5px;font-weight:500;color:var(--mut);margin:12px 0 5px}
+input,select{width:100%;font:inherit;font-weight:500;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--txt);min-width:0}
+input:focus,select:focus{outline:2px solid var(--noir);outline-offset:0;border-color:transparent}
+input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;accent-color:var(--noir);vertical-align:-3px}
+input[type=file]{font-size:13px;padding:9px;background:var(--doux)}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px 16px;background:var(--noir);color:#fff;cursor:pointer}
+button:active{transform:scale(.98)}
+button:focus-visible,summary:focus-visible,.tuile input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+form>button{width:100%;margin-top:16px;background:var(--orange);color:var(--noir);border-radius:999px;padding:14px}
+button.sec{background:var(--doux);color:var(--txt);padding:8px 14px;font-size:13.5px;border-radius:999px;margin-top:8px}
+
+form.enligne{display:flex;gap:8px;align-items:flex-end;margin-top:6px}
+form.enligne label{flex:1}
+form.enligne>button{width:auto;margin:0;padding:12px 18px}
+
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.tuiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tuiles legend{margin-top:0}
+.tuile{margin:0;position:relative;display:flex}
+.tuile input{position:absolute;opacity:0;width:1px;height:1px}
+.tuile span{flex:1;display:flex;flex-direction:column;gap:2px;border:2px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer;color:var(--txt)}
+.tuile b{font-size:13.5px;font-weight:600;line-height:1.3}
+.tuile em{font-style:normal;font-weight:700;font-size:15px}
+.tuile small{color:var(--mut);font-size:12px}
+.tuile input:checked+span{border-color:var(--noir);background:var(--noir);color:#fff}
+.tuile input:checked+span em{color:var(--orange)}
+.tuile input:checked+span small{color:#B9B9BE}
+.pas{display:flex;gap:8px}
+.pas input{text-align:center;font-size:18px;font-weight:700}
+.pas button{width:52px;flex:none;background:var(--doux);color:var(--txt);font-size:22px;padding:6px}
+
+details.pli{background:var(--card);border-radius:18px;padding:0 16px;margin:10px 0;box-shadow:var(--ombre)}
+details.pli[open]{padding-bottom:16px}
+details.pli>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;font-weight:600;cursor:pointer}
+details.pli>summary::-webkit-details-marker{display:none}
+details.pli>summary::after{content:'+';font-size:22px;font-weight:500;line-height:1}
+details.pli[open]>summary::after{content:'−'}
+details.pli form.card{box-shadow:none;padding:0;margin:0}
+details.pli .card{box-shadow:none;border:1px solid var(--line)}
+details.pli form.card{border:0}
+.card details.pli{box-shadow:none;border:1px solid var(--line)}
+
+ul{margin:10px 0;padding-left:18px}li{margin:6px 0}
+.modes{display:flex;gap:4px;background:#E4E4E0;border-radius:999px;padding:4px;margin:0 0 12px}
+.modes button{flex:1;background:none;color:var(--mut);padding:9px;border-radius:999px}
+.modes button.on{background:var(--noir);color:#fff}
+
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:1}
+nav button{background:none;color:var(--mut);flex:1;max-width:100px;font-size:11.5px;font-weight:500;padding:2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button i{display:flex;padding:4px 16px;border-radius:999px}
+nav button.on{color:var(--txt);font-weight:700}
+nav button.on i{background:var(--noir);color:var(--orange)}
+nav svg,.actions svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+#msg{position:fixed;left:14px;right:14px;top:12px;max-width:452px;margin:auto;padding:14px 16px;border-radius:14px;color:#fff;font-weight:500;display:none;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.defile{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin:6px 0}
+th{color:var(--mut);font-weight:500;font-size:12px}
+td,th{padding:8px 3px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="demo"><div><span>Démo · données fictives</span><select id="role" aria-label="Voir en tant que"></select></div></div>
+<header><div><div class="marque"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2066 400" class="logo" role="img" aria-label="Good Things"><g transform="translate(80.0,85.0) scale(0.4340)"><path d="M222,0 H870 A222,222 0 0 1 870,444 H740 V332 H870 A110,110 0 0 0 870,112 H222 A110,110 0 0 0 222,332 H481 V277 H352 V167 H740 V277 H611 V530 H481 V444 H222 A222,222 0 0 1 222,0 Z" fill="#FFFFFF"/><path d="M352,167 H740 V277 H611 V530 H481 V277 H352 Z" fill="#FF5A1F"/></g><g transform="translate(633.9,287.0) scale(1.2000)"><g fill="none" stroke="#FFFFFF" color="#FFFFFF" stroke-width="22"><g transform="translate(0,0)"><path d="M118.2,-113.7 A61.5,61.5 0 1 0 134.0,-72.5 H78.5"/></g><g transform="translate(163,0)"><circle cx="50" cy="-50" r="39"/></g><g transform="translate(281,0)"><circle cx="50" cy="-50" r="39"/></g><g transform="translate(399,0)"><circle cx="50" cy="-50" r="39"/><path d="M89,0 V-145"/></g><g transform="translate(565,0)"><path d="M0,-134 H112 M56,-134 V0"/></g><g transform="translate(685,0)"><path d="M11,0 V-145 M11,-55 A34,34 0 0 1 79,-55 V0"/></g><g transform="translate(793,0)"><path d="M11,0 V-100"/><circle cx="11" cy="-130" r="14" fill="currentColor" stroke="none"/></g><g transform="translate(833,0)"><path d="M11,0 V-100 M11,-55 A34,34 0 0 1 79,-55 V0"/></g><g transform="translate(941,0)"><circle cx="50" cy="-50" r="39"/><path d="M89,-100 V6 A37,37 0 0 1 20,24"/></g><g transform="translate(1059,0)"><path d="M58,-79 C52,-87 43,-89 34,-89 C20,-89 11,-82 11,-71 C11,-48 59,-55 59,-29 C59,-17 48,-11 34,-11 C22,-11 13,-15 7,-23"/></g></g></g></svg><select id="devise" aria-label="Devise affichée"><option value="XOF">FCFA</option><option value="EUR">€</option><option value="USD">$</option></select></div><p id="bonjour"></p><h1 id="titre"></h1></div></header>
+<main id="app"></main>
+<div id="msg" role="status"></div>
+<nav id="nav"></nav>
+
+<script id="calculs">
+// ---------- Calculs purs (sans écran) : réutilisables pour la vraie application ----------
+const MAINTENANT = '2026-12-05T12:00';
+const heures = (d) => (new Date(MAINTENANT) - new Date(d)) / 36e5;
+const jours = (d) => Math.floor(heures(d) / 24);
+const somme = (l, f) => l.reduce((s, x) => s + f(x), 0);
+
+function donneesFictives() {
+  let n = 0;
+  const l = (o) => Object.assign({ id: 'L' + (++n) }, o);
+  const S = {
+    reglages: { delaiH: 72, plafond: 50000, creditPerteJ: 60, reservePct: 20 },
+    personnes: [
+      { id: 'D', nom: 'Désiré', role: 'financeur' }, { id: 'A', nom: 'Augustin', role: 'associe' },
+      { id: 'V1', nom: 'Vendeur 1', role: 'vendeur' }, { id: 'V2', nom: 'Vendeur 2', role: 'vendeur' }],
+    // FCFA pour 1 unité. Euro : parité fixe. Dollar : cours variable, saisi par Désiré (indicatif).
+    taux: { XOF: 1, EUR: 655.957, USD: 606, dateUSD: '2026-12-05' },
+    deblocages: {}, annulations: [],
+    lots: [
+      { id: 'LOT-001', date: '2026-09-01', reservePct: 20, pctAssocie: 40, accesAssocie: true },
+      { id: 'LOT-002', date: '2026-11-20', reservePct: 20, pctAssocie: 0, accesAssocie: false }],
+    articles: [
+      { id: 'ART-001', lot: 'LOT-001', nom: 'Écouteurs', prix: 5000, min: 4000, comType: 'fixe', com: 500 },
+      { id: 'ART-002', lot: 'LOT-001', nom: 'Montre connectée', prix: 12000, min: 10000, comType: 'pct', com: 10 },
+      { id: 'ART-003', lot: 'LOT-002', nom: 'Lampe solaire', prix: 7000, min: 6000, comType: 'fixe', com: 700 }],
+    apports: [], depenses: [], stock: [], ventes: [], paiements: [], reversements: [], sorties: [],
+    argentPerdu: [], remboursements: [], creancesPerdues: [], commissionsPayees: [], retours: [], comptages: [], acceptations: [], versionRegles: 1
+  };
+  const ap = (lot, p, montant) => S.apports.push(l({ lot, personne: p, detenteur: p, montant }));
+  ap('LOT-001', 'D', 340000); ap('LOT-001', 'A', 60000); ap('LOT-002', 'D', 200000);
+  const dep = (lot, poste, montant, par) => S.depenses.push(l({ lot, poste, montant, par }));
+  dep('LOT-001', 'Achat', 220000, 'D'); dep('LOT-001', 'Transport en Chine', 30000, 'D'); dep('LOT-001', 'Fret', 80000, 'D');
+  dep('LOT-001', 'Envoi et change', 8000, 'D'); dep('LOT-001', 'Douane', 40000, 'A'); dep('LOT-001', 'Livraison locale', 10000, 'A');
+  dep('LOT-002', 'Achat', 150000, 'D'); dep('LOT-002', 'Envoi et change', 5000, 'D');
+  const mv = (art, qte, de, vers) => S.stock.push(l({ art, qte, de, vers, date: '2026-09-15' }));
+  mv('ART-001', 60, null, 'A'); mv('ART-002', 40, null, 'A');
+  mv('ART-001', 30, 'A', 'V1'); mv('ART-001', 20, 'A', 'V2'); mv('ART-002', 20, 'A', 'V1'); mv('ART-002', 12, 'A', 'V2');
+  S.sorties.push(l({ type: 'casse', art: 'ART-001', qte: 2, detenteur: 'A', date: '2026-09-15', photo: 'photo.jpg', retenue: 0 }));
+  S.sorties.push(l({ type: 'echantillon', art: 'ART-002', qte: 1, detenteur: 'V1', date: '2026-09-18', retenue: 0 }));
+  S.sorties.push(l({ type: 'manque', art: 'ART-002', qte: 1, detenteur: 'V2', date: '2026-11-30', retenue: 12000 }));
+  const vte = (id, art, v, qte, pu, date, paye, client, datePromise) => {
+    const a = S.articles.find((x) => x.id === art);
+    S.ventes.push({ id, art, v, qte, pu, date, client: client || '', datePromise: datePromise || null, com: commissionVente(a, qte, pu) });
+    if (paye) S.paiements.push(l({ vente: id, montant: paye, date, par: v }));
+  };
+  vte('VTE-001', 'ART-001', 'V1', 10, 5000, '2026-09-20T10:00', 50000);
+  vte('VTE-002', 'ART-002', 'V1', 2, 11000, '2026-09-20T11:00', 10000, 'Client fictif A', '2026-09-25');
+  vte('VTE-003', 'ART-002', 'V1', 6, 12000, '2026-10-02T09:00', 72000);
+  vte('VTE-004', 'ART-001', 'V1', 6, 4500, '2026-12-04T17:00', 27000);
+  vte('VTE-005', 'ART-001', 'V2', 8, 5000, '2026-11-28T10:00', 40000);
+  vte('VTE-006', 'ART-002', 'V2', 3, 12000, '2026-11-29T15:00', 12000, 'Client fictif B', '2026-12-15');
+  const rv = (de, vers, montant, date, confirme, ref) => S.reversements.push(l({ de, vers, montant, date, confirme, ref }));
+  rv('V1', 'D', 100000, '2026-10-03T10:00', '2026-10-04', 'REF-FICTIVE-1');
+  rv('V1', 'A', 32000, '2026-10-04T10:00', '2026-10-06', 'REF-FICTIVE-2');
+  rv('V2', 'A', 20000, '2026-12-05T08:00', null, 'REF-FICTIVE-3');
+  S.commissionsPayees.push(l({ v: 'V1', lot: 'LOT-001', montant: 12000, par: 'A' }));
+  S.suivant = 100; S.vteSuivante = 7;
+  return S;
+}
+
+const nouvelId = (S) => 'N' + (S.suivant++);
+const actifs = (S, liste) => liste.filter((x) => !S.annulations.some((a) => a.ligne === x.id));
+const article = (S, id) => S.articles.find((a) => a.id === id);
+const nom = (S, id) => (S.personnes.find((p) => p.id === id) || { nom: '—' }).nom;
+function commissionVente(a, qte, pu) { return a.comType === 'fixe' ? a.com * qte : Math.round(pu * qte * a.com / 100); }
+
+// Ventes et crédits
+// Un retour de client réduit la vente : quantité, montant dû, commission
+const retoursDe = (S, idVente) => actifs(S, S.retours).filter((r) => r.vente === idVente);
+const qteNette = (S, v) => v.qte - somme(retoursDe(S, v.id), (r) => r.qte);
+const vendeursEtAssocie = (S) => S.personnes.filter((p) => p.role !== 'financeur');
+function etatVente(S, v) {
+  const qte = qteNette(S, v);
+  const total = qte * v.pu;
+  const paye = somme(actifs(S, S.paiements).filter((p) => p.vente === v.id), (p) => p.montant)
+    - somme(retoursDe(S, v.id), (r) => r.rembourse);
+  const perdu = Math.min(somme(actifs(S, S.creancesPerdues).filter((c) => c.vente === v.id), (c) => c.montant), total - paye);
+  const reste = total - paye - perdu;
+  const retard = reste > 0 && v.datePromise && jours(v.datePromise + 'T23:59') >= 0 ? jours(v.datePromise) : 0;
+  return { qte, total, paye, perdu, reste, retard, aPasserEnPerte: reste > 0 && retard >= S.reglages.creditPerteJ,
+    comAcquise: total ? Math.round(v.com * qte / v.qte * Math.min(paye, total) / total) : 0 };
+}
+const ventesActives = (S) => actifs(S, S.ventes);
+
+// Stock
+function stockDe(S, art, p) {
+  return somme(actifs(S, S.stock).filter((m) => m.art === art), (m) => (m.vers === p ? m.qte : 0) - (m.de === p ? m.qte : 0))
+    - somme(ventesActives(S).filter((v) => v.art === art && v.v === p), (v) => qteNette(S, v))
+    - somme(actifs(S, S.sorties).filter((s) => s.art === art && s.detenteur === p), (s) => s.qte);
+}
+
+function bilanStock(S, art, p) {
+  const mv = actifs(S, S.stock).filter((m) => m.art === art);
+  return { recu: somme(mv.filter((m) => m.vers === p), (m) => m.qte),
+    donne: somme(mv.filter((m) => m.de === p), (m) => m.qte),
+    vendu: somme(ventesActives(S).filter((v) => v.art === art && v.v === p), (v) => qteNette(S, v)),
+    sorti: somme(actifs(S, S.sorties).filter((s) => s.art === art && s.detenteur === p), (s) => s.qte),
+    reste: stockDe(S, art, p) };
+}
+
+// Devises : les comptes sont tenus en FCFA ; une saisie en € ou $ est convertie au taux du jour, puis figée
+function enFCFA(S, montant, devise) {
+  const m = Number(montant), t = S.taux[devise];
+  exiger(t > 0 && m > 0, 'Montant : nombre positif attendu.');
+  return Math.round(m * t);
+}
+
+// Argent détenu par un vendeur, du plus ancien encaissement au plus récent
+function caisseVendeur(S, vid) {
+  const lotDe = (idVente) => article(S, S.ventes.find((v) => v.id === idVente).art).lot;
+  const lignes = actifs(S, S.paiements).filter((p) => p.par === vid)
+    .map((p) => ({ lot: lotDe(p.vente), reste: p.montant, date: p.date }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const retirer = (liste, montant, lot) => {
+    for (const x of liste) { if (lot && x.lot !== lot) continue; const pris = Math.min(x.reste, montant); x.reste -= pris; montant -= pris; }
+  };
+  actifs(S, S.argentPerdu).filter((a) => a.personne === vid).forEach((a) => retirer(lignes, a.montant, a.lot));
+  actifs(S, S.retours).filter((r) => r.par === vid).forEach((r) => retirer(lignes, r.rembourse, lotDe(r.vente)));
+  const rev = actifs(S, S.reversements).filter((r) => r.de === vid);
+  const confirme = somme(rev.filter((r) => r.confirme), (r) => r.montant);
+  const attente = somme(rev.filter((r) => !r.confirme), (r) => r.montant);
+  const nonDeclare = lignes.map((x) => Object.assign({}, x));
+  retirer(nonDeclare, confirme + attente);
+  const ouvertes = nonDeclare.filter((x) => x.reste > 0);
+  const detenu = somme(lignes, (x) => x.reste) - confirme;
+  const aDeclarer = somme(ouvertes, (x) => x.reste);
+  const retard = ouvertes.some((x) => heures(x.date) > S.reglages.delaiH);
+  return { detenu, attente, aDeclarer, ouvertes, retard, plafond: aDeclarer >= S.reglages.plafond,
+    bloque: retard && !S.deblocages[vid] };
+}
+
+// Soldes de Désiré et de l'associé
+function solde(S, p) {
+  return somme(actifs(S, S.apports).filter((a) => a.detenteur === p), (a) => a.montant)
+    - somme(actifs(S, S.depenses).filter((d) => d.par === p), (d) => d.montant)
+    + somme(actifs(S, S.paiements).filter((x) => x.par === p), (x) => x.montant)
+    - somme(actifs(S, S.retours).filter((r) => r.par === p), (r) => r.rembourse)
+    + somme(actifs(S, S.reversements).filter((r) => r.vers === p && r.confirme), (r) => r.montant)
+    + somme(actifs(S, S.remboursements).filter((r) => r.vers === p), (r) => r.montant)
+    - somme(actifs(S, S.reversements).filter((r) => r.de === p && r.confirme), (r) => r.montant)
+    - somme(actifs(S, S.commissionsPayees).filter((c) => c.par === p), (c) => c.montant)
+    - somme(actifs(S, S.argentPerdu).filter((a) => a.personne === p), (a) => a.montant);
+}
+
+// Commissions d'un vendeur, lot par lot (la retenue ne dépasse pas la commission du lot)
+function commissions(S, vid, lot) {
+  const lots = lot ? [lot] : S.lots.map((x) => x.id);
+  const r = { acquise: 0, retenue: 0, resteARetenir: 0, payee: 0, due: 0 };
+  for (const id of lots) {
+    const acq = somme(ventesActives(S).filter((v) => v.v === vid && article(S, v.art).lot === id), (v) => etatVente(S, v).comAcquise);
+    const demande = somme(actifs(S, S.sorties).filter((s) => s.detenteur === vid && article(S, s.art).lot === id), (s) => s.retenue || 0)
+      + somme(actifs(S, S.argentPerdu).filter((a) => a.personne === vid && a.lot === id), (a) => a.retenue || 0);
+    const ret = Math.min(demande, acq);
+    r.acquise += acq; r.retenue += ret; r.resteARetenir += demande - ret;
+    r.payee += somme(actifs(S, S.commissionsPayees).filter((c) => c.v === vid && c.lot === id), (c) => c.montant);
+  }
+  r.due = r.acquise - r.retenue - r.payee;
+  return r;
+}
+
+function partage(benefice, apportD, apportA, pctA, reservePct) {
+  if (benefice <= 0) {
+    return { deficit: -benefice, reserve: 0, partA: 0, partD: 0, reserveA: 0, recoitA: apportA, recoitD: apportD + benefice };
+  }
+  const reserve = Math.round(benefice * reservePct / 100);
+  const partA = Math.round((benefice - reserve) * pctA / 100);
+  const partD = benefice - reserve - partA;
+  return { deficit: 0, reserve, partA, partD, reserveA: Math.round(reserve * pctA / 100), recoitA: apportA + partA, recoitD: apportD + partD };
+}
+
+function bilanLot(S, id) {
+  const lot = S.lots.find((x) => x.id === id);
+  const arts = S.articles.filter((a) => a.lot === id).map((a) => a.id);
+  const ventes = ventesActives(S).filter((v) => arts.includes(v.art));
+  const du = (l) => actifs(S, l).filter((x) => x.lot === id);
+  const cout = somme(du(S.depenses), (d) => d.montant);
+  const encaisse = somme(ventes, (v) => etatVente(S, v).paye);
+  const restes = somme(ventes, (v) => etatVente(S, v).reste);
+  const rembourse = somme(du(S.remboursements), (r) => r.montant);
+  const vendeurs = vendeursEtAssocie(S).map((p) => commissions(S, p.id, id));
+  const com = somme(vendeurs, (c) => c.acquise - c.retenue);
+  const perdu = somme(du(S.argentPerdu), (a) => a.montant);
+  const benefice = encaisse + rembourse - cout - com - perdu;
+  const apD = somme(du(S.apports).filter((a) => a.personne === 'D'), (a) => a.montant);
+  const apA = somme(du(S.apports).filter((a) => a.personne === 'A'), (a) => a.montant);
+  const recu = somme(actifs(S, S.stock).filter((m) => arts.includes(m.art) && !m.de), (m) => m.qte);
+  const vendu = somme(ventes, (v) => qteNette(S, v));
+  return { lot, cout, encaisse, restes, rembourse, com, perdu, benefice, apD, apA, recu, vendu,
+    ecoule: recu ? Math.round(100 * vendu / recu) : 0,
+    miseRecuperee: cout ? Math.min(100, Math.round(100 * encaisse / cout)) : 0,
+    partage: partage(benefice, apD, apA, lot.pctAssocie, lot.reservePct) };
+}
+
+function controles(S) {
+  const vendeurs = S.personnes.filter((p) => p.role === 'vendeur');
+  const ventes = ventesActives(S);
+  const t = (l) => somme(actifs(S, l), (x) => x.montant);
+  const entre = t(S.apports) + t(S.paiements) + t(S.remboursements);
+  const sorti = t(S.depenses) + t(S.commissionsPayees) + t(S.argentPerdu) + somme(actifs(S, S.retours), (r) => r.rembourse)
+    + solde(S, 'D') + solde(S, 'A') + somme(vendeurs, (p) => caisseVendeur(S, p.id).detenu);
+  const recu = somme(actifs(S, S.stock).filter((m) => !m.de), (m) => m.qte);
+  const marchandise = somme(ventes, (v) => qteNette(S, v)) + somme(actifs(S, S.sorties), (s) => s.qte)
+    + somme(S.articles, (a) => somme(S.personnes, (p) => stockDe(S, a.id, p.id)));
+  const vendu = somme(ventes, (v) => etatVente(S, v).total);
+  const detail = somme(actifs(S, S.reversements).filter((r) => r.confirme && vendeurs.some((p) => p.id === r.de)), (r) => r.montant)
+    + somme(vendeurs, (p) => caisseVendeur(S, p.id).detenu)
+    + somme(ventes, (v) => etatVente(S, v).reste + etatVente(S, v).perdu)
+    + somme(actifs(S, S.argentPerdu).filter((a) => vendeurs.some((p) => p.id === a.personne)), (a) => a.montant)
+    + somme(actifs(S, S.paiements).filter((x) => !vendeurs.some((p) => p.id === x.par)), (x) => x.montant)
+    - somme(actifs(S, S.retours).filter((r) => !vendeurs.some((p) => p.id === r.par)), (r) => r.rembourse);
+  return [
+    { nom: 'Argent', a: entre, b: sorti },
+    { nom: 'Marchandise', a: recu, b: marchandise },
+    { nom: 'Ventes', a: vendu, b: detail }];
+}
+
+// ---------- Saisies : chaque action vérifie la règle puis AJOUTE une ligne ----------
+function exiger(cond, message) { if (!cond) throw new Error(message); }
+const entier = (x, quoi) => { const n = Number(x); exiger(Number.isInteger(n) && n > 0, quoi + ' : nombre entier positif attendu.'); return n; };
+
+function vendre(S, o) {
+  const a = article(S, o.art); const qte = entier(o.qte, 'Quantité'); const pu = entier(o.pu, 'Prix');
+  const paye = Number(o.paye || 0); const total = qte * pu;
+  exiger(a && qte <= stockDe(S, a.id, o.v), 'Pas assez de stock.');
+  exiger(pu >= a.min, 'Prix sous le minimum autorisé (' + a.min + ' FCFA).');
+  exiger(Number.isInteger(paye) && paye >= 0 && paye <= total, 'Montant payé entre 0 et ' + total + '.');
+  if (paye < total) exiger(o.client && o.datePromise, 'Crédit : le nom du client et la date promise sont obligatoires.');
+  const id = 'VTE-' + String(S.vteSuivante++).padStart(3, '0');
+  S.ventes.push({ id, art: a.id, v: o.v, qte, pu, date: MAINTENANT, client: o.client || '', datePromise: paye < total ? o.datePromise : null, com: commissionVente(a, qte, pu) });
+  if (paye) S.paiements.push({ id: nouvelId(S), vente: id, montant: paye, date: MAINTENANT, par: o.v });
+  return id;
+}
+function encaisser(S, o) {
+  const v = S.ventes.find((x) => x.id === o.vente); const m = entier(o.montant, 'Montant'); const e = etatVente(S, v);
+  exiger(m <= e.reste + e.perdu, 'Le client ne doit que ' + (e.reste + e.perdu) + ' FCFA.');
+  S.paiements.push({ id: nouvelId(S), vente: v.id, montant: m, date: MAINTENANT, par: v.v });
+}
+function reverser(S, o) {
+  const m = entier(o.montant, 'Montant'); const c = caisseVendeur(S, o.de);
+  exiger(m <= c.aDeclarer, 'Vous ne pouvez déclarer que ' + c.aDeclarer + ' FCFA.');
+  exiger(o.ref, 'La référence de la transaction ou du reçu est obligatoire.');
+  S.reversements.push({ id: nouvelId(S), de: o.de, vers: o.vers, montant: m, date: MAINTENANT, confirme: null, ref: o.ref });
+}
+function sortir(S, o) {
+  const a = article(S, o.art); const qte = entier(o.qte, 'Quantité');
+  exiger(a && qte <= stockDe(S, a.id, o.detenteur), 'Pas assez de stock.');
+  if (o.type === 'casse') exiger(o.photo, 'Casse : la photo est obligatoire.');
+  S.sorties.push({ id: nouvelId(S), type: o.type, art: a.id, qte, detenteur: o.detenteur, date: MAINTENANT, photo: o.photo || '',
+    retenue: o.type === 'manque' ? qte * a.prix : 0 });
+}
+function perdreArgent(S, o) {
+  let m = entier(o.montant, 'Montant'); const c = caisseVendeur(S, o.personne);
+  exiger(m <= c.aDeclarer, 'Vous ne détenez que ' + c.aDeclarer + ' FCFA non remis.');
+  for (const x of c.ouvertes) {
+    const part = Math.min(m, x.reste); if (!part) continue; m -= part;
+    S.argentPerdu.push({ id: nouvelId(S), lot: x.lot, personne: o.personne, motif: o.motif, montant: part, retenue: o.motif === 'manque' ? part : 0, date: MAINTENANT });
+  }
+}
+// Retour d'un client : l'article revient en stock ; on ne rembourse que ce qui dépasse le nouveau montant dû
+function retourClient(S, o) {
+  const v = S.ventes.find((x) => x.id === o.vente); exiger(v, 'Choisissez une vente.');
+  const e = etatVente(S, v); const qte = entier(o.qte, 'Quantité');
+  exiger(qte <= e.qte, 'Cette vente ne compte que ' + e.qte + ' article(s).');
+  const rembourse = Math.max(0, e.paye - (e.qte - qte) * v.pu);
+  const vendeur = S.personnes.find((p) => p.id === o.par).role === 'vendeur';
+  if (vendeur) exiger(rembourse <= caisseVendeur(S, o.par).aDeclarer, 'Pas assez d’argent en main : choisissez « Désiré rembourse ».');
+  S.retours.push({ id: nouvelId(S), vente: v.id, qte, rembourse, par: o.par, date: MAINTENANT });
+  return rembourse;
+}
+// Invendus rendus : saisi par celui qui les reçoit (l'associé), pour qu'un vendeur ne puisse pas masquer un manque
+function rendreStock(S, o) {
+  const qte = entier(o.qte, 'Quantité');
+  exiger(qte <= stockDe(S, o.art, o.de), 'Ce vendeur n’en a pas autant.');
+  S.stock.push({ id: nouvelId(S), art: o.art, qte, de: o.de, vers: 'A', date: MAINTENANT });
+}
+const peutValider = (qui, concerne) => qui === 'D' || (qui === 'A' && concerne !== 'A');
+
+// Argent qu'une personne doit avoir en main aujourd'hui (remises déjà déclarées retirées)
+function enMain(S, p) {
+  if (S.personnes.find((x) => x.id === p).role === 'vendeur') return caisseVendeur(S, p).aDeclarer;
+  return solde(S, p) - somme(actifs(S, S.reversements).filter((r) => r.de === p && !r.confirme), (r) => r.montant);
+}
+function remettreADesire(S, o) {
+  const m = entier(o.montant, 'Montant'); const dispo = enMain(S, 'A');
+  exiger(m <= dispo, 'Vous ne pouvez déclarer que ' + dispo + ' FCFA.');
+  exiger(o.ref, 'La référence de la transaction ou du reçu est obligatoire.');
+  S.reversements.push({ id: nouvelId(S), de: 'A', vers: 'D', montant: m, date: MAINTENANT, confirme: null, ref: o.ref });
+}
+
+// Comptage : chacun déclare ce qu'il a vraiment ; l'écart est noté, jamais corrigé tout seul
+function compter(S, o) {
+  const n = Number(o.montant);
+  exiger(o.montant !== '' && Number.isInteger(n) && n >= 0, 'Montant compté : nombre entier attendu.');
+  const attendu = enMain(S, o.personne);
+  const c = { id: nouvelId(S), personne: o.personne, compte: n, attendu, ecart: n - attendu, date: MAINTENANT, traite: false };
+  S.comptages.push(c);
+  return c;
+}
+function retenirEcart(S, id) {
+  const c = S.comptages.find((x) => x.id === id);
+  exiger(c && !c.traite && c.ecart < 0, 'Aucun manque à retenir.');
+  const montant = Math.min(-c.ecart, caisseVendeur(S, c.personne).aDeclarer);
+  perdreArgent(S, { personne: c.personne, motif: 'manque', montant });
+  c.traite = true;
+}
+
+// Correction : on n'efface rien, on ajoute une ligne qui annule
+function saisies(S) {
+  const f = (n) => n.toLocaleString('fr-FR') + ' F';
+  const art = (id) => article(S, id).nom;
+  const aug = (a, b) => (a === 'A' || b === 'A' ? 'A' : null);
+  const l = [];
+  const ajoute = (liste, type, concerne, texte) => actifs(S, liste).forEach((x) => l.push({ id: x.id, type, concerne: concerne(x), texte: texte(x), date: x.date || '' }));
+  ajoute(S.ventes, 'vente', (v) => v.v, (v) => 'Vente ' + v.id + ' · ' + v.qte + ' × ' + art(v.art) + ' · ' + nom(S, v.v));
+  ajoute(S.paiements.filter((p) => (S.ventes.find((v) => v.id === p.vente) || {}).datePromise), 'paiement', (p) => p.par, (p) => 'Encaissement ' + f(p.montant) + ' · ' + p.vente);
+  ajoute(S.reversements, 'remise', (r) => aug(r.de, r.vers) || r.de, (r) => 'Remise ' + f(r.montant) + ' · ' + nom(S, r.de) + ' → ' + nom(S, r.vers));
+  ajoute(S.depenses, 'depense', (d) => d.par, (d) => 'Dépense ' + f(d.montant) + ' · ' + d.poste + ' · ' + d.lot);
+  ajoute(S.sorties, 'sortie', (s) => s.detenteur, (s) => 'Sortie (' + s.type + ') ' + s.qte + ' × ' + art(s.art) + ' · ' + nom(S, s.detenteur));
+  ajoute(S.argentPerdu, 'argent', (a) => a.personne, (a) => 'Argent perdu ' + f(a.montant) + ' · ' + nom(S, a.personne));
+  ajoute(S.retours, 'retour', (r) => S.ventes.find((v) => v.id === r.vente).v, (r) => 'Retour client ' + r.qte + ' article(s) · ' + r.vente);
+  ajoute(S.stock, 'stock', (m) => aug(m.de, m.vers) || m.vers, (m) => (m.de ? 'Stock ' + nom(S, m.de) + ' → ' + nom(S, m.vers) : 'Réception') + ' · ' + m.qte + ' × ' + art(m.art));
+  ajoute(S.commissionsPayees, 'commission', (c) => c.v, (c) => 'Commission payée ' + f(c.montant) + ' · ' + nom(S, c.v));
+  return l.sort((a, b) => b.date.localeCompare(a.date));
+}
+function coherent(S) {
+  return S.articles.every((a) => S.personnes.every((p) => stockDe(S, a.id, p.id) >= 0))
+    && S.personnes.filter((p) => p.role === 'vendeur').every((p) => { const c = caisseVendeur(S, p.id); return c.detenu >= 0 && c.detenu >= c.attente; })
+    && ventesActives(S).every((v) => qteNette(S, v) >= 0 && etatVente(S, v).paye >= 0 && etatVente(S, v).reste >= 0)
+    && controles(S).every((c) => c.a === c.b);
+}
+function annuler(S, o) {
+  const x = saisies(S).find((s) => s.id === o.id);
+  exiger(x, 'Choisissez la saisie à annuler.');
+  exiger(peutValider(o.par, x.concerne), 'Cela vous concerne : seul Désiré peut annuler.');
+  exiger(o.motif, 'Le motif est obligatoire.');
+  exiger(!actifs(S, S.remboursements).some((r) => r.sortie === x.id), 'Un remboursement est lié à cette saisie : annulation impossible.');
+  const lignes = [x.id];
+  if (x.type === 'vente') [S.paiements, S.retours, S.creancesPerdues].forEach((l) => actifs(S, l).filter((y) => y.vente === x.id).forEach((y) => lignes.push(y.id)));
+  const avant = S.annulations.length;
+  lignes.forEach((ligne) => S.annulations.push({ id: nouvelId(S), ligne, motif: o.motif, par: o.par, date: MAINTENANT, texte: ligne === x.id ? x.texte : '' }));
+  if (!coherent(S)) {
+    S.annulations.length = avant;
+    throw new Error('Annulation impossible : d’autres saisies en dépendent (stock donné, argent déjà remis). Annulez-les d’abord.');
+  }
+}
+
+// Reprise des commandes lancées avant l'application
+function ajouterArticle(S, o) {
+  const prix = entier(o.prix, 'Prix de vente'), min = entier(o.min, 'Prix minimum'), com = entier(o.com, 'Commission');
+  exiger(min <= prix, 'Le minimum dépasse le prix de vente.');
+  exiger(o.article, 'Nom de l’article obligatoire.');
+  const qte = Number(o.qte || 0);
+  exiger(Number.isInteger(qte) && qte >= 0, 'Quantité reçue incorrecte.');
+  const id = 'ART-' + String(S.articles.length + 1).padStart(3, '0');
+  S.articles.push({ id, lot: o.lot, nom: o.article, prix, min, comType: o.comType, com });
+  if (qte) S.stock.push({ id: nouvelId(S), art: id, qte, de: null, vers: 'A', date: MAINTENANT });
+  return id;
+}
+function reprendreLot(S, o) {
+  const d = Number(o.depD || 0), a = Number(o.depA || 0);
+  exiger(Number.isInteger(d) && Number.isInteger(a) && d >= 0 && a >= 0 && d + a > 0, 'Indiquez ce qui a déjà été dépensé.');
+  exiger(o.date, 'Date de la commande obligatoire.');
+  const id = 'LOT-' + String(S.lots.length + 1).padStart(3, '0');
+  ajouterArticle(S, Object.assign({}, o, { lot: id }));
+  S.lots.push({ id, date: o.date, reservePct: S.reglages.reservePct, pctAssocie: 0, accesAssocie: true, reprise: true });
+  [['D', d], ['A', a]].filter(([, m]) => m > 0).forEach(([p, m]) => {
+    S.apports.push({ id: nouvelId(S), lot: id, personne: p, detenteur: p, montant: m });
+    S.depenses.push({ id: nouvelId(S), lot: id, poste: 'Dépensé avant l’application', montant: m, par: p, date: o.date });
+  });
+  return id;
+}
+function venteAncienne(S, o) {
+  const a = article(S, o.art); const qte = entier(o.qte, 'Quantité'), pu = entier(o.pu, 'Prix');
+  const total = qte * pu, paye = Number(o.paye || 0);
+  exiger(a && qte <= stockDe(S, a.id, o.v), 'Pas assez de stock : enregistrez d’abord la réception et la remise du stock.');
+  exiger(Number.isInteger(paye) && paye >= 0 && paye <= total, 'Montant payé entre 0 et ' + total + '.');
+  exiger(o.date, 'Date de la vente obligatoire.');
+  if (paye < total) exiger(o.client && o.datePromise, 'Crédit : le nom du client et la date promise sont obligatoires.');
+  const id = 'VTE-' + String(S.vteSuivante++).padStart(3, '0');
+  const date = o.date + 'T12:00';
+  S.ventes.push({ id, art: a.id, v: o.v, qte, pu, date, client: o.client || '', datePromise: paye < total ? o.datePromise : null, com: commissionVente(a, qte, pu) });
+  if (paye) {
+    // Argent pas encore remis : le délai de reversement part d'aujourd'hui
+    S.paiements.push({ id: nouvelId(S), vente: id, montant: paye, date: o.remis ? date : MAINTENANT, par: o.v });
+    if (o.remis && o.remis !== o.v) S.reversements.push({ id: nouvelId(S), de: o.v, vers: o.remis, montant: paye, date, confirme: date, ref: 'Reprise' });
+  }
+  const com = etatVente(S, S.ventes[S.ventes.length - 1]).comAcquise;
+  if (o.comReglee && com) S.commissionsPayees.push({ id: nouvelId(S), v: o.v, lot: a.lot, montant: com, par: 'D', date });
+  return id;
+}
+
+// Acceptation de la page de règles
+const aAccepte = (S, p) => S.acceptations.find((a) => a.personne === p && a.version === S.versionRegles);
+function accepter(S, p) {
+  if (!aAccepte(S, p)) S.acceptations.push({ id: nouvelId(S), personne: p, version: S.versionRegles, date: MAINTENANT });
+}
+// Vol : aucun seuil, Désiré décide au cas par cas ce que le vendeur rembourse
+function volsDe(S) {
+  const stock = actifs(S, S.sorties).filter((s) => s.type === 'vol').map((s) => ({ ligne: s, lot: article(S, s.art).lot, chez: s.detenteur, quoi: s.qte + ' × ' + article(S, s.art).nom }));
+  const argent = actifs(S, S.argentPerdu).filter((a) => a.motif === 'vol').map((a) => ({ ligne: a, lot: a.lot, chez: a.personne, quoi: a.montant + ' FCFA' }));
+  return stock.concat(argent).map((x) => Object.assign(x, { id: x.ligne.id, aRembourser: x.ligne.aRembourser ?? null,
+    recu: somme(actifs(S, S.remboursements).filter((r) => r.sortie === x.ligne.id), (r) => r.montant) }));
+}
+function deciderVol(S, o) {
+  const x = volsDe(S).find((v) => v.id === o.id); const m = Number(o.montant);
+  exiger(x && Number.isInteger(m) && m >= x.recu, 'Montant entier, au moins égal à ce qui est déjà reçu.');
+  x.ligne.aRembourser = m;
+}
+function rembourser(S, o) {
+  const x = volsDe(S).find((v) => v.id === o.id); const m = entier(o.montant, 'Montant');
+  exiger(x && x.aRembourser !== null && m <= x.aRembourser - x.recu, 'Montant supérieur à ce qui reste à rembourser.');
+  S.remboursements.push({ id: nouvelId(S), sortie: x.id, lot: x.lot, vers: o.vers || 'D', montant: m });
+}
+function donnerStock(S, o) {
+  const qte = entier(o.qte, 'Quantité');
+  exiger(!caisseVendeur(S, o.vers).bloque, 'Reversement en retard : pas de nouveau stock pour ce vendeur (Désiré peut débloquer).');
+  exiger(qte <= stockDe(S, o.art, o.de), 'Pas assez de stock.');
+  S.stock.push({ id: nouvelId(S), art: o.art, qte, de: o.de, vers: o.vers, date: MAINTENANT });
+}
+</script>
+
+<script>
+// ---------- Écrans ----------
+let S = donneesFictives();
+let moi = 'V1', ecran = 'accueil', lotOuvert = null, mode = 'taches';
+const RESERVE = '<div class="mut">Cela vous concerne : c’est Désiré qui valide.</div>';
+const valider = (concerne) => exiger(peutValider(moi, concerne), 'Cela vous concerne : seul Désiré peut valider.');
+const seulDesire = () => exiger(moi === 'D', 'Réservé à Désiré.');
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let devise = 'XOF';
+// Les vendeurs restent toujours en FCFA
+const F = (n) => {
+  const d = role() === 'vendeur' ? 'XOF' : devise;
+  if (d === 'XOF') return n.toLocaleString('fr-FR') + ' F';
+  return (n / S.taux[d]).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (d === 'EUR' ? ' €' : ' $');
+};
+const montantDevise = (lab, name) => champ(lab, name, 'number', 'min="0" step="0.01" inputmode="decimal"');
+const DEVISES = [['XOF', 'FCFA'], ['EUR', 'Euro'], ['USD', 'Dollar']];
+const row = (a, b, cls) => `<div class="row"><span>${a}</span><b class="${cls || ''}">${b}</b></div>`;
+const card = (h, cls) => `<div class="card ${cls || ''}">${h}</div>`;
+const opts = (l) => l.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+const champ = (lab, name, type, extra) => `<label>${lab}<input name="${name}" type="${type || 'text'}" ${extra || ''}></label>`;
+const nombre = (lab, name, extra) => champ(lab, name, 'number', 'min="0" step="1" inputmode="numeric" ' + (extra || ''));
+const choix = (lab, name, l) => `<label>${lab}<select name="${name}">${opts(l)}</select></label>`;
+const form = (action, h, bouton) => `<form class="card" data-f="${action}">${h}<button>${bouton}</button></form>`;
+const bouton = (action, arg, texte) => `<button class="sec" data-a="${action}" data-x="${esc(arg)}">${texte}</button>`;
+const role = () => (moi === 'A' && mode === 'supervision' ? 'financeur' : S.personnes.find((p) => p.id === moi).role);
+const vendeurs = () => S.personnes.filter((p) => p.role === 'vendeur');
+const stockListe = (p) => S.articles.filter((a) => stockDe(S, a.id, p) > 0);
+const artOpts = (p) => stockListe(p).map((a) => [a.id, `${a.nom} (${stockDe(S, a.id, p)} en stock)`]);
+
+// ---------- Briques de présentation ----------
+const ICONES = {
+  accueil: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+  boite: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+  plus: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  horloge: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  envoi: '<path d="M6 18 18 6M9 6h9v9"/>',
+  sortie: '<path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4"/>',
+  lots: '<path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/>',
+  recu: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  argent: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  echange: '<path d="M4 8h14l-4-4M20 16H6l4 4"/>',
+  equipe: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3 5.5"/>',
+  reglages: '<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="9.5" cy="17" r="2.2"/>'
+};
+const icone = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
+const hero = (libelle, montant, suite) => `<section class="hero"><div class="lab">${libelle}</div><div class="val">${montant}</div>${suite || ''}</section>`;
+const aller = (e, texte, ic, fort) => `<button type="button" class="${fort ? 'fort' : ''}" data-e="${e}">${icone(ic)}${texte}</button>`;
+const raccourcis = (...b) => `<div class="actions">${b.join('')}</div>`;
+const jauge = (libelle, pct, droite) => `<div class="jauge">${row(libelle, droite || pct + ' %')}<div class="piste"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div></div>`;
+const puce = (texte, cls) => `<span class="puce ${cls || ''}">${texte}</span>`;
+const initiale = (t) => `<span class="avatar" aria-hidden="true">${esc(String(t).trim().charAt(0).toUpperCase())}</span>`;
+const ligne = (t, sous, droite) => `<div class="ligne">${initiale(t)}<div><b>${t}</b><div class="mut">${sous}</div></div><div class="droite">${droite}</div></div>`;
+const pli = (titre, h) => `<details class="pli"><summary>${titre}</summary>${h}</details>`;
+const compteur = (libelle, name) => `<div class="champ"><span>${libelle}</span><div class="pas"><button type="button" data-pas="-1" aria-label="Un de moins">−</button><input name="${name}" type="number" min="1" step="1" inputmode="numeric" value="1" aria-label="${libelle}"><button type="button" data-pas="1" aria-label="Un de plus">+</button></div></div>`;
+const tuiles = (p) => '<fieldset class="tuiles"><legend>Article</legend>' + stockListe(p).map((a, i) =>
+  `<label class="tuile"><input type="radio" name="art" value="${a.id}" ${i ? '' : 'checked'}><span><b>${a.nom}</b><em>${F(a.prix)}</em><small>${stockDe(S, a.id, p)} en stock</small></span></label>`).join('') + '</fieldset>';
+
+const MENUS = {
+  vendeur: [['accueil', 'Accueil', 'accueil'], ['vendre', 'Vendre', 'plus'], ['credits', 'Crédits', 'horloge'], ['remettre', 'Remettre', 'envoi'], ['sortie', 'Sortie', 'sortie']],
+  associe: [['accueil', 'Lots', 'lots'], ['vendre', 'Vendre', 'plus'], ['stock', 'Stock', 'boite'], ['depense', 'Dépense', 'recu'], ['argent', 'Argent', 'argent']],
+  financeur: [['accueil', 'À voir', 'accueil'], ['quidoit', 'Qui doit', 'echange'], ['lots', 'Lots', 'lots'], ['equipe', 'Équipe', 'equipe'], ['regles', 'Règles', 'reglages']]
+};
+
+function alerteCaisse(c) {
+  if (c.bloque) return card('<b class="bad">Reversement en retard.</b> Pas de nouveau stock tant que l\'argent n\'est pas remis.', 'alert');
+  if (c.retard) return card('<b class="warn">En retard, débloqué par Désiré.</b>', 'alert w');
+  if (c.plafond) return card(`<b class="warn">À reverser maintenant</b> : ${F(c.aDeclarer)} détenus.`, 'alert w');
+  return '';
+}
+function listeCredits(ventes, peutEncaisser) {
+  const l = ventes.filter((v) => { const e = etatVente(S, v); return e.reste + e.perdu > 0; });
+  if (!l.length) return card('Aucun crédit en cours.');
+  return l.map((v) => {
+    const e = etatVente(S, v);
+    const etat = e.perdu ? puce('passé en perte', 'bad') : e.retard ? puce(`en retard de ${e.retard} j`, 'bad') : puce(`promis le ${v.datePromise}`);
+    return card(ligne(esc(v.client), `${e.qte} × ${article(S, v.art).nom} · ${nom(S, v.v)}`, F(e.reste + e.perdu)) +
+      `<div class="puces">${etat}${puce(v.id)}</div>` +
+      (peutEncaisser ? `<form class="enligne" data-f="encaisser"><input type="hidden" name="vente" value="${v.id}">${nombre('Montant reçu', 'montant')}<button>Encaisser</button></form>` : ''));
+  }).join('');
+}
+
+const VUES = {
+  vendeur: {
+    accueil() {
+      const c = caisseVendeur(S, moi), com = commissions(S, moi);
+      return hero('Argent à remettre', F(c.aDeclarer),
+          (c.attente ? `<div class="mut">${F(c.attente)} déclarés, en attente de confirmation</div>` : '') +
+          raccourcis(aller('vendre', 'Vendre', 'plus', true), aller('remettre', 'Remettre', 'envoi'))) +
+        alerteCaisse(c) + carteRegles() +
+        card(`<div class="mut">Ma commission à recevoir</div><div class="big">${F(com.due)}</div>` +
+          row('Gagnée', F(com.acquise)) + row('Retenue (manque)', F(com.retenue)) + row('Déjà payée', F(com.payee)) +
+          (com.resteARetenir ? row('Encore à retenir', F(com.resteARetenir), 'warn') : '')) +
+        '<h2>Mon stock</h2>' + (S.articles.filter((a) => bilanStock(S, a.id, moi).recu > 0).map((a) => {
+          const b = bilanStock(S, a.id, moi);
+          return card(ligne(a.nom, `${F(a.prix)} · minimum ${F(a.min)}`, `${b.reste}<div class="mut">en stock</div>`) +
+            jauge(`Vendus ${b.vendu} sur ${b.recu}`, b.recu ? Math.round(100 * b.vendu / b.recu) : 0) +
+            `<div class="puces">${puce('commission ' + (a.comType === 'fixe' ? F(a.com) : a.com + ' %'))}${b.donne ? puce('rendus ' + b.donne) : ''}${b.sorti ? puce('sortis sans vente ' + b.sorti, 'warn') : ''}</div>`);
+        }).join('') || card('Rien en stock.'));
+    },
+    vendre() {
+      const l = stockListe(moi);
+      if (!l.length) return card('Rien à vendre.') + formRetour();
+      return form('vendre', tuiles(moi) + compteur('Quantité', 'qte') +
+        nombre('Prix d\'un article (F)', 'pu', `value="${l[0].prix}"`) +
+        '<label><input type="checkbox" name="credit"> Vente à crédit</label>' +
+        '<div id="credit" hidden>' + nombre('Payé maintenant (F)', 'paye', 'value="0"') + champ('Client', 'client') + champ('Date promise', 'datePromise', 'date', 'min="2026-12-05"') + '</div>', 'Enregistrer la vente') +
+        '<div id="apercu" class="card"></div>' + formRetour();
+    },
+    credits() { return listeCredits(ventesActives(S).filter((v) => v.v === moi), true); },
+    remettre() {
+      const c = caisseVendeur(S, moi);
+      return hero('À remettre', F(c.aDeclarer)) + alerteCaisse(c) +
+        form('reverser', nombre('Montant remis (F)', 'montant', `value="${c.aDeclarer}"`) + choix('Remis à', 'vers', [['A', 'Augustin'], ['D', 'Désiré']]) +
+          champ('Référence (reçu, transaction)', 'ref'), 'Déclarer la remise') + blocComptage() +
+        '<h2>Mes remises</h2>' + actifs(S, S.reversements).filter((r) => r.de === moi).map((r) => card(ligne(nom(S, r.vers), r.date.slice(0, 10), `${F(r.montant)}<div>${r.confirme ? puce('confirmée', 'ok') : puce('en attente', 'warn')}</div>`))).join('');
+    },
+    sortie() {
+      return form('sortir', choix('Motif', 'type', [['echantillon', 'Échantillon'], ['cadeau', 'Cadeau'], ['casse', 'Casse (photo obligatoire)'], ['vol', 'Vol'], ['manque', 'Article manquant']]) +
+        choix('Article', 'art', artOpts(moi)) + nombre('Quantité', 'qte', 'value="1"') + champ('Photo', 'photo', 'file', 'accept="image/*"'), 'Déclarer la sortie') +
+        '<h2>Argent perdu ou volé</h2>' + form('perdreArgent', choix('Motif', 'motif', [['vol', 'Vol'], ['perte', 'Perte'], ['manque', 'Manque inexpliqué']]) + nombre('Montant (F)', 'montant'), 'Déclarer l’argent perdu');
+    }
+  },
+  associe: {
+    accueil() {
+      return carteRegles() + S.lots.map((l) => {
+        const b = bilanLot(S, l.id);
+        return card(`<b>${l.id}</b> ${puce(l.date)}<div class="mut">Bénéfice à ce jour</div><div class="big ${b.benefice < 0 ? 'bad' : 'ok'}">${F(b.benefice)}</div>` +
+          jauge(`Vendus ${b.vendu} sur ${b.recu}`, b.ecoule) + jauge('Mise récupérée', b.miseRecuperee) +
+          row('Coût du lot', F(b.cout)) + row('Encaissé', F(b.encaisse)) + row('Restes à payer', F(b.restes)) +
+          row('Ma mise', F(b.apA)) + row('Ma part du bénéfice', l.pctAssocie + ' %'));
+      }).join('');
+    },
+    vendre() {
+      const c = commissions(S, moi);
+      return VUES.vendeur.vendre() +
+        card(row('Ma commission gagnée', F(c.acquise)) + row('Déjà payée', F(c.payee)) + row('<b>Reste à me payer</b>', F(c.due))) +
+        '<h2>Mes crédits</h2>' + listeCredits(ventesActives(S).filter((v) => v.v === moi), true);
+    },
+    stock() {
+      const bloques = vendeurs().filter((p) => caisseVendeur(S, p.id).bloque).map((p) => card(`<b class="bad">${p.nom} : reversement en retard</b>, stock bloqué.`, 'alert')).join('');
+      return bloques + card('<div class="defile"><table><tr><th>Article</th><th>Moi</th>' + vendeurs().map((p) => `<th>${p.nom}</th>`).join('') + '</tr>' +
+        S.articles.map((a) => `<tr><td>${a.nom}</td><td>${stockDe(S, a.id, 'A')}</td>` + vendeurs().map((p) => `<td>${stockDe(S, a.id, p.id)}</td>`).join('') + '</tr>').join('') + '</table></div>') +
+        pli('Donner du stock à un vendeur', form('donner', choix('Article', 'art', artOpts('A')) + nombre('Quantité', 'qte') + choix('Vendeur', 'vers', vendeurs().map((p) => [p.id, p.nom])), 'Remettre le stock')) +
+        pli('Un vendeur me rend des invendus', form('rendre', choix('Vendeur et article', 'quoi', vendeurs().flatMap((p) => stockListe(p.id).map((a) => [p.id + '|' + a.id, `${p.nom} · ${a.nom} (${stockDe(S, a.id, p.id)})`]))) + nombre('Quantité rendue', 'qte'), 'J’ai bien repris')) +
+        pli('Réception d’une commande', form('recevoir', choix('Article', 'art', S.articles.map((a) => [a.id, `${a.lot} · ${a.nom}`])) + nombre('Quantité arrivée (cassés compris)', 'qte') +
+          nombre('Dont cassés', 'casse', 'value="0"') + champ('Photo des cassés', 'photo', 'file', 'accept="image/*"'), 'Enregistrer la réception'));
+    },
+    depense() {
+      return form('depense', choix('Lot', 'lot', S.lots.map((l) => [l.id, l.id])) + choix('Poste', 'poste', ['Achat', 'Transport en Chine', 'Fret', 'Douane', 'Livraison locale', 'Envoi et change', 'Réception', 'Autre'].map((x) => [x, x])) +
+        montantDevise('Montant', 'montant') + choix('Devise payée', 'devise', DEVISES) + champ('Reçu ou référence', 'ref'), 'Enregistrer la dépense');
+    },
+    argent() {
+      return hero('Argent de l’affaire que je détiens', F(solde(S, 'A'))) + '<h2>Remises à confirmer</h2>' + aConfirmer('A') +
+        pli('Remettre de l’argent à Désiré', form('versDesire', nombre('Montant remis (F)', 'montant') + champ('Référence (reçu, transaction)', 'ref'), 'Déclarer la remise')) +
+        actifs(S, S.reversements).filter((r) => r.de === 'A').map((r) => card(ligne('Désiré', r.confirme ? puce('confirmée', 'ok') : puce('en attente', 'warn'), F(r.montant)))).join('') +
+        blocComptage();
+    }
+  },
+  financeur: {
+    accueil() {
+      const ventes = ventesActives(S);
+      const alertes = vendeurs().map((p) => {
+        const c = caisseVendeur(S, p.id);
+        if (c.bloque) return card(`<b class="bad">${p.nom} en retard de reversement</b> (${F(c.aDeclarer)}) ${bouton('debloquer', p.id, 'Débloquer')}`, 'alert');
+        if (c.plafond) return card(`<b class="warn">${p.nom} détient ${F(c.aDeclarer)}</b>`, 'alert w');
+        return '';
+      }).join('');
+      const pertes = ventes.filter((v) => etatVente(S, v).aPasserEnPerte).map((v) => card(`<b>Crédit de ${esc(v.client)}</b> : ${F(etatVente(S, v).reste)}, en retard de ${etatVente(S, v).retard} j.<br>${peutValider(moi, v.v) ? bouton('perte', v.id, 'Passer en perte') : RESERVE}`, 'alert w')).join('');
+      const manques = actifs(S, S.sorties).filter((s) => s.type === 'manque' && s.retenue).map((s) => {
+        const c = commissions(S, s.detenteur, article(S, s.art).lot);
+        return card(`<b>Article manquant</b> : ${s.qte} × ${article(S, s.art).nom} chez ${nom(S, s.detenteur)}.` +
+          `<div class="mut">Ni vendu, ni cassé, ni déclaré volé. La règle : ${nom(S, s.detenteur)} le paie, sur ses commissions.</div>` +
+          row('À retenir', F(s.retenue)) + row('Déjà retenu', F(c.retenue)) +
+          (c.resteARetenir ? row('Retenu sur les prochaines commissions du lot', F(c.resteARetenir), 'warn') : '') +
+          (peutValider(moi, s.detenteur) ? `<form data-f="retenue"><input type="hidden" name="id" value="${s.id}">${nombre('Montant à retenir, en FCFA (0 = je pardonne)', 'montant', `value="${s.retenue}"`)}<button>Valider</button></form>` : RESERVE), 'alert w');
+      }).join('');
+      const vols = volsDe(S).map((x) => card(`<b>Vol</b> : ${x.quoi} chez ${nom(S, x.chez)} (à la charge du lot).` +
+        row('À rembourser (décision)', x.aRembourser === null ? 'pas encore décidé' : F(x.aRembourser)) + row('Déjà reçu', F(x.recu)) +
+        (!peutValider(moi, x.chez) ? RESERVE : `<form data-f="deciderVol"><input type="hidden" name="id" value="${x.id}">${nombre('Montant que le vendeur doit rembourser (0 = rien)', 'montant')}<button>Décider</button></form>`) +
+        (x.aRembourser > x.recu && peutValider(moi, x.chez) ? `<form data-f="rembourser"><input type="hidden" name="id" value="${x.id}">${nombre('Remboursement reçu', 'montant')}<button>Enregistrer</button></form>` : ''), 'alert w')).join('');
+      const total = solde(S, 'D') + solde(S, 'A') + somme(vendeurs(), (p) => caisseVendeur(S, p.id).detenu);
+      const argent = hero('Argent de l’affaire en main', F(total), '<div class="detail">' + row('Chez Désiré', F(solde(S, 'D'))) + row('Chez Augustin', F(solde(S, 'A'))) +
+        vendeurs().map((p) => row('Chez ' + p.nom, F(caisseVendeur(S, p.id).detenu), caisseVendeur(S, p.id).retard ? 'bad' : '')).join('') + '</div>' +
+        raccourcis(aller('quidoit', 'Qui doit', 'echange', true), aller('lots', 'Les lots', 'lots')));
+      const verifs = '<div class="puces">' + controles(S).map((c) => c.a === c.b ? puce(`✓ ${c.nom} juste`, 'ok') : puce(`${c.nom} : écart ${c.a - c.b}`, 'bad')).join('') + '</div>';
+      return argent + verifs + alertes + '<h2>Remises à confirmer (reçues par moi)</h2>' + aConfirmer(moi) + (pertes || manques || vols ? '<h2>À décider</h2>' + pertes + manques + vols : '') +
+        blocEcarts() + (actifs(S, S.retours).length ? '<h2>Retours de clients</h2>' + card(actifs(S, S.retours).map((r) => { const v = S.ventes.find((x) => x.id === r.vente); return row(`${r.qte} × ${article(S, v.art).nom} (${nom(S, v.v)})`, r.rembourse ? `${F(r.rembourse)} rendus par ${nom(S, r.par)}` : 'rien à rendre'); }).join('')) : '') +
+        (moi === 'D' ? blocComptage() : '') + blocCorrection();
+    },
+    quidoit() {
+      const ventes = ventesActives(S);
+      return '<h2>Vendeurs → affaire</h2>' + card(vendeurs().map((p) => row(p.nom, F(caisseVendeur(S, p.id).detenu), caisseVendeur(S, p.id).retard ? 'bad' : '')).join('')) +
+        '<h2>Affaire → vendeurs et associé (commissions)</h2>' + card(vendeursEtAssocie(S).map((p) => row(p.nom, F(commissions(S, p.id).due))).join('')) +
+        `<h2>Clients → affaire (${F(somme(ventes, (v) => etatVente(S, v).reste))})</h2>` + listeCredits(ventes, false);
+    },
+    lots() {
+      const liste = S.lots.map((l) => {
+        const b = bilanLot(S, l.id), p = b.partage;
+        let h = `<b>${l.id}</b> ${puce(l.date)}<div class="mut">Bénéfice à ce jour</div><div class="big ${b.benefice < 0 ? 'bad' : 'ok'}">${F(b.benefice)}</div>` +
+          jauge('Mise récupérée', b.miseRecuperee) + jauge('Part écoulée', b.ecoule) + bouton('lot', l.id, lotOuvert === l.id ? 'Fermer' : 'Détail');
+        if (lotOuvert === l.id) {
+          h += '<h2>Calcul</h2>' + row('Encaissé', F(b.encaisse)) + row('+ Remboursements', F(b.rembourse)) + row('− Coût du lot', F(b.cout)) + row('− Commissions', F(b.com)) +
+            row('− Argent perdu', F(b.perdu)) + row('<b>Bénéfice</b>', F(b.benefice)) + row('Restes à payer (pas encore comptés)', F(b.restes)) +
+            '<h2>Si le lot était clôturé maintenant</h2><div class="mut">Provisoire : les invendus et les restes à payer ne sont pas comptés.</div>' +(p.deficit ? row('Manque, supporté par Désiré', F(p.deficit), 'bad') : row(`Réserve ${l.reservePct} %`, F(p.reserve)) +
+              row(`Part d’Augustin ${l.pctAssocie} %`, F(p.partA)) + row('Part Désiré', F(p.partD))) +
+            row('Augustin reçoit (mise + part)', F(p.recoitA)) + row('Désiré reçoit (mise + part)', F(p.recoitD)) +
+            '<h2>Coûts</h2>' + actifs(S, S.depenses).filter((d) => d.lot === l.id).map((d) => row(d.poste, F(d.montant))).join('') +
+            (moi === 'D' ? `<form data-f="acces"><input type="hidden" name="lot" value="${l.id}">` + nombre('Part d’Augustin dans le bénéfice (%)', 'pct', `value="${l.pctAssocie}" max="100"`) + '<button>Enregistrer</button></form>'
+              : row('Part d’Augustin', l.pctAssocie + ' % (fixée par Désiré)'));
+          h += pli('Ajouter un article à ce lot', form('article', `<input type="hidden" name="lot" value="${l.id}">` + champsArticle(), 'Ajouter'));
+        }
+        return card(h);
+      }).join('');
+      return liste + '<h2>Ajouter</h2>' + blocReprise() + '<details class="pli"><summary>Nouveau lot</summary>' + form('lot', choix('Devise des apports', 'devise', DEVISES) + montantDevise('Apport de Désiré', 'apD') + montantDevise('Apport d’Augustin (vide = aucun)', 'apA') +
+        (moi === 'D' ? nombre('Part d’Augustin dans le bénéfice (%)', 'pct', 'value="0" max="100"') + nombre('Réserve (%)', 'res', `value="${S.reglages.reservePct}" max="100"`) : '<div class="mut">La part de chacun et la réserve sont fixées par Désiré.</div>') +
+        champ('Article', 'article') + nombre('Prix de vente (F)', 'prix') + nombre('Prix minimum (F)', 'min') +
+        choix('Commission', 'comType', [['fixe', 'Montant fixe'], ['pct', 'Pourcentage']]) + nombre('Valeur de la commission', 'com'), 'Créer le lot') + '</details>';
+    },
+    equipe() {
+      const tableStock = (p) => `<table><tr><th>Article</th><th>Reçu</th><th>${p === 'A' ? 'Donné' : 'Vendu'}</th>${p === 'A' ? '<th>Vendu</th>' : ''}<th>Sorti</th><th>Reste</th></tr>` +
+        S.articles.filter((a) => bilanStock(S, a.id, p).recu > 0).map((a) => { const b = bilanStock(S, a.id, p);
+          const repris = p === 'A' ? somme(actifs(S, S.stock).filter((m) => m.art === a.id && m.vers === 'A' && m.de), (m) => m.qte) : b.donne;
+          return `<tr><td>${a.nom}</td><td>${b.recu - repris}</td><td>${p === 'A' ? b.donne - repris : b.vendu}</td>${p === 'A' ? `<td>${b.vendu}</td>` : ''}<td>${b.sorti}</td><td><b>${b.reste}</b></td></tr>`; }).join('') + '</table>' +
+        '<div class="mut">Sorti = parti sans vente (casse, échantillon, vol, manque).</div>';
+      const mise = somme(actifs(S, S.apports).filter((x) => x.personne === 'A'), (x) => x.montant);
+      const depenses = somme(actifs(S, S.depenses).filter((x) => x.par === 'A'), (x) => x.montant);
+      const attente = somme(actifs(S, S.reversements).filter((r) => r.vers === 'A' && !r.confirme), (r) => r.montant);
+      const associe = '<h2>Associé</h2>' + card(`<b>${nom(S, 'A')}</b> <span class="mut">commandes et stock</span>` +
+        row('Argent de l\'affaire détenu', F(solde(S, 'A'))) + row('Remises à confirmer', F(attente)) +
+        row('Dépenses payées', F(depenses)) + row('Mise dans les lots', F(mise)) + row('Commission sur ses ventes', F(commissions(S, 'A').acquise)) +
+        (commissions(S, 'A').due > 0 && peutValider(moi, 'A') ? `<form data-f="payercom"><input type="hidden" name="v" value="A">${row('Commission à payer', F(commissions(S, 'A').due))}<button>Enregistrer le paiement (par moi)</button></form>` : '') +
+        tableStock('A'));
+      return associe + '<h2>Vendeurs</h2>' + vendeurs().map((p) => {
+        const v = ventesActives(S).filter((x) => x.v === p.id);
+        const depuis = (n) => v.filter((x) => jours(x.date) <= n);
+        const marge = (l) => somme(l, (x) => etatVente(S, x).total);
+        const c = commissions(S, p.id);
+        return card(`<b>${p.nom}</b><table><tr><th>Période</th><th>Articles</th><th>Ventes</th></tr>` +
+          [30, 60, 90].map((n) => `<tr><td>${n} jours</td><td>${somme(depuis(n), (x) => qteNette(S, x))}</td><td>${F(marge(depuis(n)))}</td></tr>`).join('') + '</table>' +
+          row('Restes à payer', F(somme(v, (x) => etatVente(S, x).reste))) + row('Commission acquise', F(c.acquise)) + row('Retenues', F(c.retenue)) +
+          (c.due > 0 ? `<form data-f="payercom"><input type="hidden" name="v" value="${p.id}">${row('Commission à payer', F(c.due))}<button>Enregistrer le paiement (par moi)</button></form>` : row('Commission à payer', F(c.due))) +
+          '<h2>Stock</h2>' + tableStock(p.id));
+      }).join('') + '<div class="mut">Marge par vendeur et délai moyen de reversement : à ajouter avec le suivi.</div>';
+    },
+    regles() {
+      const r = S.reglages;
+      const regles = form('reglages', nombre('Délai de reversement (heures)', 'delaiH', `value="${r.delaiH}"`) + nombre('Plafond détenu (F)', 'plafond', `value="${r.plafond}"`) +
+        nombre('Crédit en perte après (jours de retard)', 'creditPerteJ', `value="${r.creditPerteJ}"`) + nombre('Réserve par défaut (%)', 'reservePct', `value="${r.reservePct}"`), 'Enregistrer');
+      return (moi === 'D' ? regles : card(row('Délai de reversement', r.delaiH + ' h') + row('Plafond détenu', F(r.plafond)) + row('Crédit en perte après', r.creditPerteJ + ' j') + row('Réserve par défaut', r.reservePct + ' %') + '<div class="mut">Seul Désiré modifie les règles.</div>')) +
+        '<h2>Devises</h2>' + form('taux', '<div class="mut">Les comptes sont tenus en FCFA. 1 € = 655,957 F (parité fixe).</div>' +
+          montantDevise(`1 $ = combien de F ? (taux du ${S.taux.dateUSD}, à mettre à jour)`, 'usd').replace('<input ', `<input value="${S.taux.USD}" `), 'Enregistrer le taux') +
+        '<h2>Qui a accepté les règles</h2>' + card(vendeursEtAssocie(S).map((p) => { const a = aAccepte(S, p.id); return row(p.nom, a ? a.date.slice(0, 10) : 'pas encore', a ? 'ok' : 'warn'); }).join('') + '<div class="mut">Si une règle change, chacun doit accepter à nouveau.</div>');
+    }
+  }
+};
+function texteRegles(p) {
+  const r = S.reglages;
+  const l = [
+    'Commission à chaque article vendu. En pourcentage, elle se calcule sur le prix réellement vendu.',
+    'Vente à crédit : la commission suit l’argent versé.',
+    'Jamais de vente sous le prix minimum.',
+    'Casse : photo obligatoire. Article manquant sans explication : retenu sur vos commissions. Vol : Désiré décide au cas par cas.',
+    'Tout se note avec une preuve. Rien ne s’efface : une erreur s’annule avec un motif.'];
+  if (p === 'A') {
+    l.push('Vous partagez le bénéfice des lots selon la part fixée. Un lot en perte est supporté par Désiré.',
+      'Vous ne validez rien de ce qui vous concerne. Désiré seul change les règles, les parts et les accès.');
+  } else {
+    l.splice(3, 0, `Argent à remettre sous ${r.delaiH} heures, ou dès ${r.plafond.toLocaleString('fr-FR')} FCFA. En retard : pas de nouveau stock.`);
+  }
+  return '<ul>' + l.map((x) => `<li>${x}</li>`).join('') + '</ul><div class="mut">Résumé provisoire : le texte officiel reste à valider.</div>';
+}
+function carteRegles() {
+  const a = aAccepte(S, moi);
+  if (a) return pli(`Règles acceptées le ${a.date.slice(0, 10)} · relire`, texteRegles(moi));
+  return card('<b>Nos règles : à lire et accepter</b>' + texteRegles(moi) + bouton('accepter', moi, 'J’ai lu et j’accepte'), 'alert w');
+}
+function blocComptage() {
+  const l = S.comptages.filter((c) => c.personne === moi).slice(-1);
+  return pli('Compter mon argent', form('compter', nombre('Ce que j’ai réellement en main (F)', 'montant'), 'Comparer')) +
+    l.map((c) => card(row('Compté', F(c.compte)) + row('Attendu', F(c.attendu)) + row('Écart', c.ecart ? F(c.ecart) : '✓ juste', c.ecart ? 'bad' : 'ok'))).join('');
+}
+function blocEcarts() {
+  const l = S.comptages.filter((c) => c.ecart && !c.traite && c.personne !== moi);
+  if (!l.length) return '';
+  return '<h2>Écarts de caisse</h2>' + l.map((c) => card(row(nom(S, c.personne), (c.ecart < 0 ? 'manque ' : 'en trop ') + F(Math.abs(c.ecart)), 'bad') +
+    (c.ecart < 0 && S.personnes.find((p) => p.id === c.personne).role === 'vendeur' && peutValider(moi, c.personne) ? bouton('ecart', c.id, 'Retenir comme manque') : ''), 'alert w')).join('');
+}
+function blocCorrection() {
+  const l = saisies(S).filter((x) => peutValider(moi, x.concerne));
+  const faites = S.annulations.filter((a) => a.texte);
+  return '<details class="pli"><summary>Corriger une saisie erronée</summary>' +
+    form('annuler', choix('Saisie à annuler', 'id', l.map((x) => [x.id, x.texte])) + champ('Motif', 'motif'), 'Annuler cette saisie') +
+    faites.map((a) => card(`<s>${a.texte}</s><div class="mut">Annulée par ${nom(S, a.par)} : ${esc(a.motif)}</div>`)).join('') + '</details>';
+}
+const champsArticle = () => champ('Article', 'article') + nombre('Prix de vente (F)', 'prix') + nombre('Prix minimum (F)', 'min') +
+  choix('Commission', 'comType', [['fixe', 'Montant fixe'], ['pct', 'Pourcentage']]) + nombre('Valeur de la commission', 'com') + nombre('Quantité déjà reçue (0 si pas arrivée)', 'qte', 'value="0"');
+function blocReprise() {
+  const reprise = '<details class="pli"><summary>Reprendre une commande déjà lancée</summary>' +
+    form('reprise', champ('Date de la commande', 'date', 'date') + nombre('Déjà dépensé par Désiré (F)', 'depD') + nombre('Déjà dépensé par Augustin (F)', 'depA', 'value="0"') + champsArticle(), 'Reprendre cette commande') + '</details>';
+  if (moi !== 'D') return reprise;
+  const vendeursA = vendeursEtAssocie(S).flatMap((p) => stockListe(p.id).map((a) => [p.id + '|' + a.id, `${p.nom} · ${a.nom} (${stockDe(S, a.id, p.id)})`]));
+  return reprise + '<details class="pli"><summary>Noter une vente faite avant l’application</summary>' +
+    form('ancienne', choix('Vendeur et article', 'quoi', vendeursA) + champ('Date de la vente', 'date', 'date') + nombre('Quantité', 'qte') + nombre('Prix d’un article (F)', 'pu') +
+      nombre('Déjà payé par le client (F)', 'paye') + champ('Client (si reste à payer)', 'client') + champ('Date promise', 'datePromise', 'date') +
+      choix('Cet argent a été remis à', 'remis', [['D', 'Désiré'], ['A', 'Augustin'], ['', 'Personne encore']]) +
+      '<label><input type="checkbox" name="comReglee"> Commission déjà payée</label>', 'Enregistrer') + '</details>';
+}
+function formRetour() {
+  const l = ventesActives(S).filter((v) => v.v === moi && qteNette(S, v) > 0);
+  if (!l.length) return '';
+  return pli('Un client rend un article', form('retour', choix('Vente', 'vente', l.slice().reverse().map((v) => [v.id, `${v.id} · ${qteNette(S, v)} × ${article(S, v.art).nom}${v.client ? ' · ' + v.client : ''}`])) +
+    nombre('Quantité rendue', 'qte', 'value="1"') + choix('S’il faut rendre de l’argent', 'par', [[moi, 'Je rembourse'], ['D', 'Désiré rembourse']]), 'Enregistrer le retour'));
+}
+function aConfirmer(vers) {
+  const l = actifs(S, S.reversements).filter((r) => r.vers === vers && !r.confirme);
+  return l.length ? l.map((r) => card(ligne(nom(S, r.de), 'Référence : ' + esc(r.ref), F(r.montant)) + bouton('confirmer', r.id, 'J\'ai bien reçu'))).join('') : card('<span class="mut">Rien à confirmer.</span>');
+}
+
+const FORMS = {
+  vendre(d) { const id = vendre(S, { art: d.art, qte: d.qte, pu: d.pu, v: moi, client: d.client, datePromise: d.datePromise, paye: d.credit ? d.paye : Number(d.qte) * Number(d.pu) }); return `Vente ${id} enregistrée.`; },
+  encaisser(d) { encaisser(S, d); return 'Paiement enregistré.'; },
+  reverser(d) { reverser(S, Object.assign({ de: moi }, d)); return 'Remise déclarée, à confirmer par celui qui reçoit.'; },
+  sortir(d) { sortir(S, Object.assign({}, d, { detenteur: moi, photo: d.photo && d.photo.name })); return 'Sortie enregistrée.'; },
+  perdreArgent(d) { perdreArgent(S, Object.assign({ personne: moi }, d)); return 'Argent perdu enregistré.'; },
+  retour(d) { const r = retourClient(S, d); return r ? `Retour enregistré : ${r.toLocaleString('fr-FR')} FCFA à rendre au client.` : 'Retour enregistré : rien à rendre au client.'; },
+  rendre(d) { const [de, art] = String(d.quoi || '').split('|'); rendreStock(S, { de, art, qte: d.qte }); return 'Invendus repris.'; },
+  donner(d) { donnerStock(S, Object.assign({ de: 'A' }, d)); return 'Stock remis.'; },
+  recevoir(d) {
+    const qte = entier(d.qte, 'Quantité'), casse = Number(d.casse || 0), photo = d.photo && d.photo.name;
+    exiger(Number.isInteger(casse) && casse >= 0 && casse <= qte, 'Nombre de cassés incorrect.');
+    exiger(!casse || photo, 'Casse : la photo est obligatoire.');
+    S.stock.push({ id: nouvelId(S), art: d.art, qte, de: null, vers: 'A', date: MAINTENANT });
+    if (casse) sortir(S, { type: 'casse', art: d.art, qte: casse, detenteur: 'A', photo });
+    return 'Réception enregistrée.';
+  },
+  depense(d) {
+    exiger(d.ref, 'Le reçu ou la référence est obligatoire.');
+    const montant = enFCFA(S, d.montant, d.devise);
+    S.depenses.push({ id: nouvelId(S), date: MAINTENANT, lot: d.lot, poste: d.poste, montant, par: 'A', devise: d.devise, montantOrigine: Number(d.montant), taux: S.taux[d.devise] });
+    return `Dépense enregistrée : ${montant.toLocaleString('fr-FR')} FCFA.`;
+  },
+  versDesire(d) { remettreADesire(S, d); return 'Remise déclarée, à confirmer par Désiré.'; },
+  compter(d) { const c = compter(S, { personne: moi, montant: d.montant }); return c.ecart ? `Écart noté : ${c.ecart < 0 ? 'il manque' : 'en trop'} ${Math.abs(c.ecart).toLocaleString('fr-FR')} FCFA.` : 'Compte juste.'; },
+  annuler(d) { annuler(S, Object.assign({ par: moi }, d)); return 'Saisie annulée. La trace est conservée.'; },
+  article(d) { ajouterArticle(S, Object.assign({}, d, { article: esc(d.article) })); return 'Article ajouté.'; },
+  reprise(d) { return reprendreLot(S, Object.assign({}, d, { article: esc(d.article) })) + ' repris.'; },
+  ancienne(d) { seulDesire(); const [v, art] = String(d.quoi || '').split('|'); return venteAncienne(S, Object.assign({}, d, { v, art })) + ' enregistrée.'; },
+  taux(d) { const t = Number(d.usd); exiger(t > 0, 'Taux incorrect.'); S.taux.USD = t; S.taux.dateUSD = MAINTENANT.slice(0, 10); return 'Taux du dollar enregistré.'; },
+  retenue(d) { valider(S.sorties.find((s) => s.id === d.id).detenteur); const m = Number(d.montant); exiger(Number.isInteger(m) && m >= 0, 'Montant incorrect.'); S.sorties.find((s) => s.id === d.id).retenue = m; return 'Retenue mise à jour.'; },
+  deciderVol(d) { valider(volsDe(S).find((x) => x.id === d.id).chez); exiger(d.montant !== '', 'Saisissez un montant (0 = rien).'); deciderVol(S, d); return 'Décision enregistrée.'; },
+  rembourser(d) { valider(volsDe(S).find((x) => x.id === d.id).chez); rembourser(S, Object.assign({ vers: moi }, d)); return 'Remboursement enregistré.'; },
+  acces(d) { const l = S.lots.find((x) => x.id === d.lot), p = Number(d.pct); seulDesire(); exiger(p >= 0 && p <= 100, 'Part entre 0 et 100.'); l.pctAssocie = p; return 'Enregistré.'; },
+  lot(d) {
+    const apD = enFCFA(S, d.apD, d.devise), apA = Number(d.apA) ? enFCFA(S, d.apA, d.devise) : 0, pct = Number(d.pct || 0), res = d.res === undefined ? S.reglages.reservePct : Number(d.res);
+    exiger(pct >= 0 && pct <= 100 && res >= 0 && res <= 100, 'Pourcentages entre 0 et 100.');
+    const prix = entier(d.prix, 'Prix'), min = entier(d.min, 'Prix minimum');
+    exiger(min <= prix, 'Le minimum dépasse le prix de vente.'); exiger(d.article, 'Nom de l\'article obligatoire.');
+    const num = (n) => String(n).padStart(3, '0');
+    const id = 'LOT-' + num(S.lots.length + 1);
+    const art = { id: 'ART-' + num(S.articles.length + 1), lot: id, nom: esc(d.article), prix, min, comType: d.comType, com: entier(d.com, 'Commission') };
+    S.lots.push({ id, date: MAINTENANT.slice(0, 10), reservePct: res, pctAssocie: pct, accesAssocie: true });
+    S.articles.push(art);
+    S.apports.push({ id: nouvelId(S), lot: id, personne: 'D', detenteur: 'D', montant: apD });
+    if (apA > 0) S.apports.push({ id: nouvelId(S), lot: id, personne: 'A', detenteur: 'A', montant: apA });
+    return id + ' créé.';
+  },
+  payercom(d) {
+    valider(d.v);
+    for (const l of S.lots) { const c = commissions(S, d.v, l.id); if (c.due > 0) S.commissionsPayees.push({ id: nouvelId(S), v: d.v, lot: l.id, montant: c.due, par: moi }); }
+    return 'Paiement de commission noté.';
+  },
+  reglages(d) {
+    seulDesire();
+    const nouveaux = {};
+    for (const k of Object.keys(S.reglages)) nouveaux[k] = entier(d[k], 'Réglage');
+    if (Object.keys(nouveaux).some((k) => nouveaux[k] !== S.reglages[k])) S.versionRegles++;
+    Object.assign(S.reglages, nouveaux);
+    return 'Réglages enregistrés.';
+  }
+};
+const ACTIONS = {
+  confirmer(id) { S.reversements.find((r) => r.id === id).confirme = MAINTENANT; return 'Réception confirmée.'; },
+  debloquer(v) { S.deblocages[v] = true; return nom(S, v) + ' débloqué.'; },
+  perte(id) { const v = S.ventes.find((x) => x.id === id); valider(v.v); S.creancesPerdues.push({ id: nouvelId(S), vente: id, montant: etatVente(S, v).reste }); return 'Crédit passé en perte. Un paiement futur reviendra au lot.'; },
+  accepter(p) { accepter(S, p); return 'Règles acceptées, avec la date.'; },
+  ecart(id) { valider(S.comptages.find((c) => c.id === id).personne); retenirEcart(S, id); return 'Manque retenu sur les commissions.'; },
+  lot(id) { lotOuvert = lotOuvert === id ? null : id; return ''; }
+};
+
+function dire(texte, erreur) {
+  const m = $('#msg'); if (!texte) return;
+  m.textContent = texte; m.style.background = erreur ? 'var(--bad)' : 'var(--ok)'; m.style.display = 'block';
+  clearTimeout(dire.t); dire.t = setTimeout(() => { m.style.display = 'none'; }, 3500);
+}
+function apercu() {
+  const f = $('form[data-f=vendre]'); if (!f) return;
+  $('#credit').hidden = !f.credit.checked;
+  const a = article(S, f.art.value), qte = Number(f.qte.value), pu = Number(f.pu.value);
+  const paye = f.credit.checked ? Number(f.paye.value) : qte * pu;
+  const com = commissionVente(a, qte, pu);
+  $('#apercu').innerHTML = row('Total', F(qte * pu)) + row('Ma commission (à l\'encaissement)', F(qte * pu ? Math.round(com * Math.min(paye / (qte * pu), 1)) : 0)) +
+    (f.credit.checked ? row('Commission totale une fois payé', F(com)) : '') + (pu < a.min ? row('Prix sous le minimum', F(a.min), 'bad') : '');
+}
+function rendre() {
+  const r = role(), menu = MENUS[r];
+  if (!menu.some((m) => m[0] === ecran)) ecran = 'accueil';
+  $('#titre').textContent = menu.find((m) => m[0] === ecran)[1];
+  $('#devise').hidden = r === 'vendeur';
+  $('#bonjour').textContent = 'Bonjour ' + nom(S, moi);
+  const modes = moi === 'A' ? '<div class="modes">' + [['taches', 'Mes tâches'], ['supervision', 'Supervision']].map(([m, txt]) => `<button class="${m === mode ? 'on' : ''}" data-m="${m}">${txt}</button>`).join('') + '</div>' : '';
+  $('#app').innerHTML = modes + VUES[r][ecran]();
+  $('#nav').innerHTML = menu.map(([id, t, ic]) => `<button class="${id === ecran ? 'on' : ''}" data-e="${id}"${id === ecran ? ' aria-current="page"' : ''}><i>${icone(ic)}</i>${t}</button>`).join('');
+  apercu();
+}
+$('#role').innerHTML = opts(['V1', 'V2', 'A', 'D'].map((id) => [id, nom(S, id)]));
+$('#role').onchange = (e) => { moi = e.target.value; ecran = 'accueil'; mode = 'taches'; rendre(); };
+$('#devise').onchange = (e) => { devise = e.target.value; rendre(); };
+document.addEventListener('click', (e) => {
+  const n = e.target.closest('[data-e]'), a = e.target.closest('[data-a]');
+  const m = e.target.closest('[data-m]'), pas = e.target.closest('[data-pas]');
+  if (pas) {
+    const champQte = pas.parentElement.querySelector('input');
+    champQte.value = Math.max(1, Number(champQte.value || 0) + Number(pas.dataset.pas));
+    apercu();
+  }
+  if (m) { mode = m.dataset.m; ecran = 'accueil'; rendre(); }
+  if (n) { ecran = n.dataset.e; rendre(); scrollTo(0, 0); }
+  if (a) { try { dire(ACTIONS[a.dataset.a](a.dataset.x)); } catch (err) { dire(err.message, true); } rendre(); }
+});
+document.addEventListener('input', (e) => {
+  const f = e.target.closest('form[data-f=vendre]'); if (!f) return;
+  if (e.target.name === 'art') f.pu.value = article(S, f.art.value).prix;
+  apercu();
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  try { dire(FORMS[e.target.dataset.f](Object.fromEntries(new FormData(e.target)))); rendre(); } catch (err) { dire(err.message, true); }
+});
+// Lien d'essai : ?qui=A ouvre directement l'écran d'Augustin
+const qui = new URLSearchParams(location.search).get('qui');
+if (S.personnes.some((p) => p.id === qui)) { moi = qui; $('#role').value = qui; }
+rendre();
+</script>
+</body>
+</html>
