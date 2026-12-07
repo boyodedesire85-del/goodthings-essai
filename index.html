@@ -368,11 +368,16 @@ function encaisser(S, o) {
   exiger(m <= e.reste + e.perdu, 'Le client ne doit que ' + (e.reste + e.perdu) + ' FCFA.');
   S.paiements.push({ id: nouvelId(S), vente: v.id, montant: m, date: MAINTENANT, par: v.v });
 }
+function preuveRemise(o) {
+  if (o.mode === 'especes') return { mode: 'especes', ref: '' };
+  exiger(o.ref, 'Mobile money : le numéro de la transaction est obligatoire.');
+  return { mode: 'mobile', ref: o.ref };
+}
 function reverser(S, o) {
   const m = entier(o.montant, 'Montant'); const c = caisseVendeur(S, o.de);
   exiger(m <= c.aDeclarer, 'Vous ne pouvez déclarer que ' + c.aDeclarer + ' FCFA.');
-  exiger(o.ref, 'La référence de la transaction ou du reçu est obligatoire.');
-  S.reversements.push({ id: nouvelId(S), de: o.de, vers: o.vers, montant: m, date: MAINTENANT, confirme: null, ref: o.ref });
+  const preuve = preuveRemise(o);
+  S.reversements.push({ id: nouvelId(S), de: o.de, vers: o.vers, montant: m, date: MAINTENANT, confirme: null, ...preuve });
 }
 function sortir(S, o) {
   const a = article(S, o.art); const qte = entier(o.qte, 'Quantité');
@@ -416,8 +421,8 @@ function enMain(S, p) {
 function remettreADesire(S, o) {
   const m = entier(o.montant, 'Montant'); const dispo = enMain(S, 'A');
   exiger(m <= dispo, 'Vous ne pouvez déclarer que ' + dispo + ' FCFA.');
-  exiger(o.ref, 'La référence de la transaction ou du reçu est obligatoire.');
-  S.reversements.push({ id: nouvelId(S), de: 'A', vers: 'D', montant: m, date: MAINTENANT, confirme: null, ref: o.ref });
+  const preuve = preuveRemise(o);
+  S.reversements.push({ id: nouvelId(S), de: 'A', vers: 'D', montant: m, date: MAINTENANT, confirme: null, ...preuve });
 }
 
 // Comptage : chacun déclare ce qu'il a vraiment ; l'écart est noté, jamais corrigé tout seul
@@ -667,8 +672,8 @@ const VUES = {
       const c = caisseVendeur(S, moi);
       return hero('À remettre', F(c.aDeclarer)) + alerteCaisse(c) +
         form('reverser', nombre('Montant remis (F)', 'montant', `value="${c.aDeclarer}"`) + choix('Remis à', 'vers', [['A', 'Augustin'], ['D', 'Désiré']]) +
-          champ('Référence (reçu, transaction)', 'ref'), 'Déclarer la remise') + blocComptage() +
-        '<h2>Mes remises</h2>' + actifs(S, S.reversements).filter((r) => r.de === moi).map((r) => card(ligne(nom(S, r.vers), r.date.slice(0, 10), `${F(r.montant)}<div>${r.confirme ? puce('confirmée', 'ok') : puce('en attente', 'warn')}</div>`))).join('');
+          champsRemise(), 'Déclarer la remise') + blocComptage() +
+        '<h2>Mes remises</h2>' + actifs(S, S.reversements).filter((r) => r.de === moi).map((r) => card(ligne(nom(S, r.vers), r.date.slice(0, 10) + ' · ' + commentRemise(r), `${F(r.montant)}<div>${r.confirme ? puce('confirmée', 'ok') : puce('en attente', 'warn')}</div>`))).join('');
     },
     sortie() {
       return form('sortir', choix('Motif', 'type', [['echantillon', 'Échantillon'], ['cadeau', 'Cadeau'], ['casse', 'Casse (photo obligatoire)'], ['vol', 'Vol'], ['manque', 'Article manquant']]) +
@@ -703,11 +708,11 @@ const VUES = {
     },
     depense() {
       return form('depense', choix('Lot', 'lot', S.lots.map((l) => [l.id, l.id])) + choix('Poste', 'poste', ['Achat', 'Transport en Chine', 'Fret', 'Douane', 'Livraison locale', 'Envoi et change', 'Réception', 'Autre'].map((x) => [x, x])) +
-        montantDevise('Montant', 'montant') + choix('Devise payée', 'devise', DEVISES) + champ('Reçu ou référence', 'ref'), 'Enregistrer la dépense');
+        montantDevise('Montant', 'montant') + choix('Devise payée', 'devise', DEVISES) + champ('Reçu (numéro ou petite note)', 'ref'), 'Enregistrer la dépense');
     },
     argent() {
       return hero('Argent de l’affaire que je détiens', F(solde(S, 'A'))) + '<h2>Remises à confirmer</h2>' + aConfirmer('A') +
-        pli('Remettre de l’argent à Désiré', form('versDesire', nombre('Montant remis (F)', 'montant') + champ('Référence (reçu, transaction)', 'ref'), 'Déclarer la remise')) +
+        pli('Remettre de l’argent à Désiré', form('versDesire', nombre('Montant remis (F)', 'montant') + champsRemise(), 'Déclarer la remise')) +
         actifs(S, S.reversements).filter((r) => r.de === 'A').map((r) => card(ligne('Désiré', r.confirme ? puce('confirmée', 'ok') : puce('en attente', 'warn'), F(r.montant)))).join('') +
         blocComptage();
     }
@@ -867,9 +872,12 @@ function formRetour() {
   return pli('Un client rend un article', form('retour', choix('Vente', 'vente', l.slice().reverse().map((v) => [v.id, `${v.id} · ${qteNette(S, v)} × ${article(S, v.art).nom}${v.client ? ' · ' + v.client : ''}`])) +
     nombre('Quantité rendue', 'qte', 'value="1"') + choix('S’il faut rendre de l’argent', 'par', [[moi, 'Je rembourse'], ['D', 'Désiré rembourse']]), 'Enregistrer le retour'));
 }
+const commentRemise = (r) => (r.mode === 'especes' ? 'En espèces' : r.ref === 'Reprise' ? 'Reprise' : 'Mobile money · n° ' + esc(r.ref));
+const champsRemise = () => choix('Comment ?', 'mode', [['especes', 'En espèces, de la main à la main'], ['mobile', 'Par mobile money']]) +
+  '<div data-mobile hidden>' + champ('Numéro de la transaction (dans le SMS)', 'ref') + '</div>';
 function aConfirmer(vers) {
   const l = actifs(S, S.reversements).filter((r) => r.vers === vers && !r.confirme);
-  return l.length ? l.map((r) => card(ligne(nom(S, r.de), 'Référence : ' + esc(r.ref), F(r.montant)) + bouton('confirmer', r.id, 'J\'ai bien reçu'))).join('') : card('<span class="mut">Rien à confirmer.</span>');
+  return l.length ? l.map((r) => card(ligne(nom(S, r.de), commentRemise(r), F(r.montant)) + bouton('confirmer', r.id, 'J\'ai bien reçu'))).join('') : card('<span class="mut">Rien à confirmer.</span>');
 }
 
 const FORMS = {
@@ -890,7 +898,7 @@ const FORMS = {
     return 'Réception enregistrée.';
   },
   depense(d) {
-    exiger(d.ref, 'Le reçu ou la référence est obligatoire.');
+    exiger(d.ref, 'Le reçu est obligatoire (numéro ou petite note).');
     const montant = enFCFA(S, d.montant, d.devise);
     S.depenses.push({ id: nouvelId(S), date: MAINTENANT, lot: d.lot, poste: d.poste, montant, par: 'A', devise: d.devise, montantOrigine: Number(d.montant), taux: S.taux[d.devise] });
     return `Dépense enregistrée : ${montant.toLocaleString('fr-FR')} FCFA.`;
@@ -984,6 +992,7 @@ document.addEventListener('click', (e) => {
   if (a) { try { dire(ACTIONS[a.dataset.a](a.dataset.x)); } catch (err) { dire(err.message, true); } rendre(); }
 });
 document.addEventListener('input', (e) => {
+  if (e.target.name === 'mode') e.target.form.querySelector('[data-mobile]').hidden = e.target.value !== 'mobile';
   const f = e.target.closest('form[data-f=vendre]'); if (!f) return;
   if (e.target.name === 'art') f.pu.value = article(S, f.art.value).prix;
   apercu();
